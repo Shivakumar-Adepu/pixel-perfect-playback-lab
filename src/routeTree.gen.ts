@@ -10,33 +10,207 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as WWsRouteImport } from './routes/w.$ws'
+import { Route as WWsAlertsRouteImport } from './routes/w.$ws.alerts'
+import { Route as WWsCapacityRouteImport } from './routes/w.$ws.capacity'
+import { Route as WWsHandoverRouteImport } from './routes/w.$ws.handover'
+import { Route as WWsIntakeRouteImport } from './routes/w.$ws.intake'
+import { Route as WWsMyWorkRouteImport } from './routes/w.$ws.my-work'
+import { Route as WWsSettingsRouteImport } from './routes/w.$ws.settings'
+import { Route as WWsSummaryRouteImport } from './routes/w.$ws.summary'
+import { Route as WWsTeamsRouteImport } from './routes/w.$ws.teams'
+import { Route as WWsTodayRouteImport } from './routes/w.$ws.today'
+import { Route as WWsUpdatesRouteImport } from './routes/w.$ws.updates'
+import { Route as WWsProjectsIndexRouteImport } from './routes/w.$ws.projects.index'
+import { Route as WWsProjectsProjectIdRouteImport } from './routes/w.$ws.projects.$projectId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WWsRoute = WWsRouteImport.update({
+  id: '/w/$ws',
+  path: '/w/$ws',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WWsAlertsRoute = WWsAlertsRouteImport.update({
+  id: '/alerts',
+  path: '/alerts',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsCapacityRoute = WWsCapacityRouteImport.update({
+  id: '/capacity',
+  path: '/capacity',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsHandoverRoute = WWsHandoverRouteImport.update({
+  id: '/handover',
+  path: '/handover',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsIntakeRoute = WWsIntakeRouteImport.update({
+  id: '/intake',
+  path: '/intake',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsMyWorkRoute = WWsMyWorkRouteImport.update({
+  id: '/my-work',
+  path: '/my-work',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsSettingsRoute = WWsSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsSummaryRoute = WWsSummaryRouteImport.update({
+  id: '/summary',
+  path: '/summary',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsTeamsRoute = WWsTeamsRouteImport.update({
+  id: '/teams',
+  path: '/teams',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsTodayRoute = WWsTodayRouteImport.update({
+  id: '/today',
+  path: '/today',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsUpdatesRoute = WWsUpdatesRouteImport.update({
+  id: '/updates',
+  path: '/updates',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsProjectsIndexRoute = WWsProjectsIndexRouteImport.update({
+  id: '/projects/',
+  path: '/projects/',
+  getParentRoute: () => WWsRoute,
+} as any)
+const WWsProjectsProjectIdRoute = WWsProjectsProjectIdRouteImport.update({
+  id: '/projects/$projectId',
+  path: '/projects/$projectId',
+  getParentRoute: () => WWsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/w/$ws': typeof WWsRouteWithChildren
+  '/w/$ws/alerts': typeof WWsAlertsRoute
+  '/w/$ws/capacity': typeof WWsCapacityRoute
+  '/w/$ws/handover': typeof WWsHandoverRoute
+  '/w/$ws/intake': typeof WWsIntakeRoute
+  '/w/$ws/my-work': typeof WWsMyWorkRoute
+  '/w/$ws/settings': typeof WWsSettingsRoute
+  '/w/$ws/summary': typeof WWsSummaryRoute
+  '/w/$ws/teams': typeof WWsTeamsRoute
+  '/w/$ws/today': typeof WWsTodayRoute
+  '/w/$ws/updates': typeof WWsUpdatesRoute
+  '/w/$ws/projects/$projectId': typeof WWsProjectsProjectIdRoute
+  '/w/$ws/projects/': typeof WWsProjectsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/w/$ws': typeof WWsRouteWithChildren
+  '/w/$ws/alerts': typeof WWsAlertsRoute
+  '/w/$ws/capacity': typeof WWsCapacityRoute
+  '/w/$ws/handover': typeof WWsHandoverRoute
+  '/w/$ws/intake': typeof WWsIntakeRoute
+  '/w/$ws/my-work': typeof WWsMyWorkRoute
+  '/w/$ws/settings': typeof WWsSettingsRoute
+  '/w/$ws/summary': typeof WWsSummaryRoute
+  '/w/$ws/teams': typeof WWsTeamsRoute
+  '/w/$ws/today': typeof WWsTodayRoute
+  '/w/$ws/updates': typeof WWsUpdatesRoute
+  '/w/$ws/projects/$projectId': typeof WWsProjectsProjectIdRoute
+  '/w/$ws/projects': typeof WWsProjectsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/w/$ws': typeof WWsRouteWithChildren
+  '/w/$ws/alerts': typeof WWsAlertsRoute
+  '/w/$ws/capacity': typeof WWsCapacityRoute
+  '/w/$ws/handover': typeof WWsHandoverRoute
+  '/w/$ws/intake': typeof WWsIntakeRoute
+  '/w/$ws/my-work': typeof WWsMyWorkRoute
+  '/w/$ws/settings': typeof WWsSettingsRoute
+  '/w/$ws/summary': typeof WWsSummaryRoute
+  '/w/$ws/teams': typeof WWsTeamsRoute
+  '/w/$ws/today': typeof WWsTodayRoute
+  '/w/$ws/updates': typeof WWsUpdatesRoute
+  '/w/$ws/projects/$projectId': typeof WWsProjectsProjectIdRoute
+  '/w/$ws/projects/': typeof WWsProjectsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/w/$ws'
+    | '/w/$ws/alerts'
+    | '/w/$ws/capacity'
+    | '/w/$ws/handover'
+    | '/w/$ws/intake'
+    | '/w/$ws/my-work'
+    | '/w/$ws/settings'
+    | '/w/$ws/summary'
+    | '/w/$ws/teams'
+    | '/w/$ws/today'
+    | '/w/$ws/updates'
+    | '/w/$ws/projects/$projectId'
+    | '/w/$ws/projects/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/w/$ws'
+    | '/w/$ws/alerts'
+    | '/w/$ws/capacity'
+    | '/w/$ws/handover'
+    | '/w/$ws/intake'
+    | '/w/$ws/my-work'
+    | '/w/$ws/settings'
+    | '/w/$ws/summary'
+    | '/w/$ws/teams'
+    | '/w/$ws/today'
+    | '/w/$ws/updates'
+    | '/w/$ws/projects/$projectId'
+    | '/w/$ws/projects'
+  id:
+    | '__root__'
+    | '/'
+    | '/auth'
+    | '/w/$ws'
+    | '/w/$ws/alerts'
+    | '/w/$ws/capacity'
+    | '/w/$ws/handover'
+    | '/w/$ws/intake'
+    | '/w/$ws/my-work'
+    | '/w/$ws/settings'
+    | '/w/$ws/summary'
+    | '/w/$ws/teams'
+    | '/w/$ws/today'
+    | '/w/$ws/updates'
+    | '/w/$ws/projects/$projectId'
+    | '/w/$ws/projects/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRoute
+  WWsRoute: typeof WWsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +222,143 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/w/$ws': {
+      id: '/w/$ws'
+      path: '/w/$ws'
+      fullPath: '/w/$ws'
+      preLoaderRoute: typeof WWsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/w/$ws/alerts': {
+      id: '/w/$ws/alerts'
+      path: '/alerts'
+      fullPath: '/w/$ws/alerts'
+      preLoaderRoute: typeof WWsAlertsRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/capacity': {
+      id: '/w/$ws/capacity'
+      path: '/capacity'
+      fullPath: '/w/$ws/capacity'
+      preLoaderRoute: typeof WWsCapacityRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/handover': {
+      id: '/w/$ws/handover'
+      path: '/handover'
+      fullPath: '/w/$ws/handover'
+      preLoaderRoute: typeof WWsHandoverRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/intake': {
+      id: '/w/$ws/intake'
+      path: '/intake'
+      fullPath: '/w/$ws/intake'
+      preLoaderRoute: typeof WWsIntakeRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/my-work': {
+      id: '/w/$ws/my-work'
+      path: '/my-work'
+      fullPath: '/w/$ws/my-work'
+      preLoaderRoute: typeof WWsMyWorkRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/settings': {
+      id: '/w/$ws/settings'
+      path: '/settings'
+      fullPath: '/w/$ws/settings'
+      preLoaderRoute: typeof WWsSettingsRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/summary': {
+      id: '/w/$ws/summary'
+      path: '/summary'
+      fullPath: '/w/$ws/summary'
+      preLoaderRoute: typeof WWsSummaryRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/teams': {
+      id: '/w/$ws/teams'
+      path: '/teams'
+      fullPath: '/w/$ws/teams'
+      preLoaderRoute: typeof WWsTeamsRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/today': {
+      id: '/w/$ws/today'
+      path: '/today'
+      fullPath: '/w/$ws/today'
+      preLoaderRoute: typeof WWsTodayRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/updates': {
+      id: '/w/$ws/updates'
+      path: '/updates'
+      fullPath: '/w/$ws/updates'
+      preLoaderRoute: typeof WWsUpdatesRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/projects/': {
+      id: '/w/$ws/projects/'
+      path: '/projects'
+      fullPath: '/w/$ws/projects/'
+      preLoaderRoute: typeof WWsProjectsIndexRouteImport
+      parentRoute: typeof WWsRoute
+    }
+    '/w/$ws/projects/$projectId': {
+      id: '/w/$ws/projects/$projectId'
+      path: '/projects/$projectId'
+      fullPath: '/w/$ws/projects/$projectId'
+      preLoaderRoute: typeof WWsProjectsProjectIdRouteImport
+      parentRoute: typeof WWsRoute
+    }
   }
 }
 
+interface WWsRouteChildren {
+  WWsAlertsRoute: typeof WWsAlertsRoute
+  WWsCapacityRoute: typeof WWsCapacityRoute
+  WWsHandoverRoute: typeof WWsHandoverRoute
+  WWsIntakeRoute: typeof WWsIntakeRoute
+  WWsMyWorkRoute: typeof WWsMyWorkRoute
+  WWsSettingsRoute: typeof WWsSettingsRoute
+  WWsSummaryRoute: typeof WWsSummaryRoute
+  WWsTeamsRoute: typeof WWsTeamsRoute
+  WWsTodayRoute: typeof WWsTodayRoute
+  WWsUpdatesRoute: typeof WWsUpdatesRoute
+  WWsProjectsProjectIdRoute: typeof WWsProjectsProjectIdRoute
+  WWsProjectsIndexRoute: typeof WWsProjectsIndexRoute
+}
+
+const WWsRouteChildren: WWsRouteChildren = {
+  WWsAlertsRoute: WWsAlertsRoute,
+  WWsCapacityRoute: WWsCapacityRoute,
+  WWsHandoverRoute: WWsHandoverRoute,
+  WWsIntakeRoute: WWsIntakeRoute,
+  WWsMyWorkRoute: WWsMyWorkRoute,
+  WWsSettingsRoute: WWsSettingsRoute,
+  WWsSummaryRoute: WWsSummaryRoute,
+  WWsTeamsRoute: WWsTeamsRoute,
+  WWsTodayRoute: WWsTodayRoute,
+  WWsUpdatesRoute: WWsUpdatesRoute,
+  WWsProjectsProjectIdRoute: WWsProjectsProjectIdRoute,
+  WWsProjectsIndexRoute: WWsProjectsIndexRoute,
+}
+
+const WWsRouteWithChildren = WWsRoute._addFileChildren(WWsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRoute,
+  WWsRoute: WWsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

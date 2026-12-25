@@ -1,0 +1,109 @@
+{
+  "source": "uploaded GitHub ZIP",
+  "capabilities": [
+    {
+      "capability": "code",
+      "source": "TanStack Start application",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schema",
+      "source": "Empty schema and generated database types",
+      "outcome": "not_present",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "records",
+      "source": "In-memory sample data",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "auth identities",
+      "source": "Email sign-in UI; no identity export",
+      "outcome": "Email sign-in connected to Lovable Cloud; UI verified",
+      "status": "pending",
+      "next_action": "Real email confirmation and sign-in not exercised; original accounts not included in ZIP"
+    },
+    {
+      "capability": "authorization",
+      "source": "Company workspace is a setup screen",
+      "outcome": "not_implemented_in_source",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "uploaded file bytes",
+      "source": "Only favicon bundled",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "external providers",
+      "source": "WhatsApp/GitHub/monitoring described; no live implementation",
+      "outcome": "not_implemented_in_source",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "public endpoints",
+      "source": "No application handlers found",
+      "outcome": "not_present",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "callbacks",
+      "source": "Email confirmation redirect",
+      "outcome": "Confirmation redirect preserved with current app origin",
+      "status": "pending",
+      "next_action": "Verify through a real confirmation email"
+    },
+    {
+      "capability": "webhooks",
+      "source": "None found",
+      "outcome": "not_present",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "schedules",
+      "source": "In-memory demo planning only",
+      "outcome": "preserve",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "secrets",
+      "source": "Excluded .env",
+      "outcome": "replace",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "cutover",
+      "source": "No published domain",
+      "outcome": "not_required",
+      "status": "verified",
+      "next_action": null
+    },
+    {
+      "capability": "verification",
+      "source": "Existing routing test",
+      "outcome": "verify",
+      "status": "verified",
+      "next_action": null
+    }
+  ],
+  "verification": {
+    "build": "build OK 2026-12-25T09:24:04Z",
+    "tests": "1 routing test passed",
+    "browser": "Landing, demo refresh, 10 workspace pages, sign-in/signup UI passed; no page errors",
+    "live_company": "Source setup screen preserved; no live company data implemented"
+  }
+}

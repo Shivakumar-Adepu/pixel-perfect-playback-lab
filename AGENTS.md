@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Preserve the imported Workdesk TanStack Start routes and in-memory demo; company functionality remains separate because the source did not implement it.
+- Use Lovable Cloud for email accounts; preserve platform-generated integration clients and environment settings rather than importing the old project bindings.
